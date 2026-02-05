@@ -1,0 +1,265 @@
+\chapter{\kaishu 随机过程的概念和基本类型}
+
+\begin{example}[\kaishu 习题 2.1]
+    设随机过程$X(t)=Vt+b, t\in (0, \infty)$,$b$为常数,$V$为服从正态分布$N(0, 1)$的随机变量
+    ,求$X(t)$的一维概率密度、均值和相关函数.
+\end{example}
+\begin{solution}
+    因$X(t) = Vt + b, V \sim N(0, 1)$,故$X(t)$服从正态分布,且
+    $$
+        E X (t) = E (V t + b) = b, \quad D X (t) = D (V t + b) = t^{2}
+    $$
+    故$X(t)$的一维概率密度为
+    $$
+        f_{t} (x) = \frac {1}{\sqrt {2 \pi} | t |} \mathrm {e} ^ {- \frac {(x - b) ^ {2}}{2 t ^ {2}}}, x \in \mathbf {R}
+    $$
+    均值函数为$m(t) = EX(t) = b$,相关函数为
+    $$
+        \begin{aligned}
+            R(t_{1},t_{2}) &= EX(t_{1})X(t_{2}) = E(Vt_{1} + b)(Vt_{2} + b) \\
+            &=E \left(V ^ {2} t _ {1} t _ {2} + b V t _ {1} + b V t _ {2} + b ^ {2}\right) \\
+            &=t _ {1} t _ {2} + b ^ {2}
+        \end{aligned}
+    $$
+\end{solution}
+
+\begin{example}[\kaishu 习题 2.4]
+    设有随机过程$X(t)=A\cos (\omega t)+B\sin (\omega t)$,其中$\omega$为常数,$A$和$B$是相互独立且服从
+    正态分布$N(0, \sigma^2)$的随机变量,求随机过程的均值和相关函数.
+\end{example}
+\begin{solution}
+    $$
+        \begin{aligned}
+            EX(t)&= E[A\cos (\omega t) + B\sin (\omega t)] \\
+            &=\cos (\omega t)EA + \sin (\omega t)EB = 0 \\
+            R _ {X} \left(t _ {1}, t _ {2}\right)
+            &= E \left[ X \left(t _ {1}\right) X \left(t _ {2}\right) \right] \\ 
+            &= E \left[ A \cos \left(\omega t _ {1}\right) + B \sin \left(\omega t _ {1}\right) \right] \left[ A \cos \left(\omega t _ {2}\right) + B \sin \left(\omega t _ {2}\right) \right] \\
+            &= \cos (\omega t _ {1}) \cos (\omega t _ {2}) E A ^ {2} + \sin (\omega t _ {1}) \sin (\omega t _ {2}) E B ^ {2} \\
+            &=\sigma^ {2} \cos \omega (t _ {1} - t _ {2})
+        \end{aligned}
+    $$
+\end{solution}
+
+\begin{example}[\kaishu 习题 2.5]
+    已知随机过程$X(t)$的均值函数$m_X(t)$和协方差函数$B_X(t_1, t_2), \varphi (t)$为普通函数,
+    令$Y(t)=X(t)+\varphi (t)$,求随机过程$Y(t)$的均值和协方差函数.
+\end{example}
+\begin{solution}
+    $m_{Y}(t) = EY(t) = E[X(t) + \varphi (t)] = m_{X}(t) + \varphi (t)$
+    $$
+        \begin{aligned}
+            B _ {Y} \left(t _ {1}, t _ {2}\right)
+            &=R _ {Y} \left(t _ {1}, t _ {2}\right) - m _ {Y} \left(t _ {1}\right) m _ {Y} \left(t _ {2}\right) \\
+            &=E \left[ Y \left(t _ {1}\right) Y \left(t _ {2}\right) \right] - m _ {Y} \left(t _ {1}\right) m _ {Y} \left(t _ {2}\right) \\
+            &=E \left[ \left(X \left(t _ {1}\right) + \varphi \left(t _ {1}\right)\right) \left(X \left(t _ {2}\right) + \varphi \left(t _ {2}\right)\right) \right]
+            - \left[ m _ {X} \left(t _ {1}\right) + \varphi \left(t _ {1}\right) \right] \left[ m _ {X} \left(t _ {2}\right) + \varphi \left(t _ {2}\right) \right] \\
+            &=R _ {X} \left(t _ {1}, t _ {2}\right) - m _ {X} \left(t _ {1}\right) m _ {X} \left(t _ {2}\right)=B _ {X} \left(t _ {1}, t _ {2}\right)
+        \end{aligned}
+    $$
+\end{solution}
+
+\begin{example}[\kaishu 习题 2.6]
+    设随机过程$X(t)=A\sin (\omega t+ \Theta)$,其中$A, \omega$为常数,$\Theta$是在$(-\pi, \pi)$上的均匀
+    分布的随机变量,令$Y(t)=X^2(t)$,求$R_Y(t, t+\tau)$和$R_{XY}(t, t+\tau)$.
+\end{example}
+\begin{solution}
+    $$
+    \begin{aligned}
+        f (x) &= \left\{
+            \begin{array}{l l}
+                \frac {1}{2 \pi}, & - \pi < x < \pi \\ 0, & \text {其 他}
+            \end{array} \right. \\
+            R _ {Y} (t, t + \tau)
+            &=E [ Y (t) Y (t + \tau) ] = E [ X ^ {2} (t) X ^ {2} (t + \tau) ] \\
+            &=E \left[ \left(A \sin (\omega t + \Theta)\right) ^ {2} \left(A \sin (\omega t + \omega \tau + \Theta)\right) ^ {2} \right] \\
+            &=A ^ {4} E \left[ \sin^ {2} (\omega t + \Theta) \sin^ {2} (\omega t + \omega \tau + \Theta) \right] \\
+            &=\frac {A ^ {4}}{4} E \left[ (1 - \cos (2 \omega t + 2 \Theta)) (1 - \cos (2 \omega t + 2 \omega \tau + 2 \Theta)) \right] \\
+            &=\frac {A ^ {4}}{4} E [ 1 - \cos (2 \omega t + 2 \Theta) - \cos (2 \omega t + 2 \omega \tau + 2 \Theta) \\
+            &\left. + \cos (2 \omega t + 2 \Theta) \cos (2 \omega t + 2 \omega \tau + 2 \Theta) \right] \\
+            E \left[ \cos (2 \omega t + 2 \omega \tau + 2 \Theta) \right] 
+            &=\int\nolimits_ {- \pi} ^ {\pi} \cos (2 \omega t + 2 \omega \tau + 2 \theta) \cdot \frac {1}{2 \pi} \mathrm{d} \theta \\
+            &=\frac {1}{4 \pi} \sin (2 \omega t + 2 \omega \tau + 2 \theta) \Bigg | _ {- \pi} ^ {\pi} \\
+            &=0 \\ 
+    \text{同理可得}E[\cos (2\omega t + 2\Theta)] &= 0 \\
+            E \left[ \cos (2 \omega t + 2 \Theta)\cos (2 \omega t + 2 \omega \tau + 2 \Theta) \right]
+            &=\int\nolimits_ {- \pi} ^ {\pi} \frac {1}{2 \pi} \cos (2 \omega t + 2 \theta) \cos (2 \omega t + 2 \omega \tau + 2 \theta) \mathrm{d} \theta=\frac {1}{2} \cos (2 \omega \tau) \\
+            R _ {Y} (t, t + \tau) &= \frac {A ^ {4}}{4} \left(1 + \frac {1}{2} \cos (2 \omega \tau)\right) \\
+            R _ {X Y} (t, t + \tau)
+            &=E [ X (t) Y (t + \tau) ] \\
+            &=E \left[ A \sin (\omega t + \Theta) (A \sin (\omega t + \omega \tau + \Theta)) ^ {2} \right] \\
+            &=A ^ {3} E \left[ \sin (\omega t + \Theta) \sin^ {2} (\omega t + \omega \tau + \Theta) \right] \\
+            &=A ^ {3} \int\nolimits_ {- \pi} ^ {\pi} \sin (\omega t + \theta) \sin^ {2} (\omega t + \omega \tau + \theta) \cdot \frac {1}{2 \pi} \mathrm{d} \theta= 0
+        \end{aligned}
+    $$
+\end{solution}
+
+\begin{example}[\kaishu 习题 2.7]
+    设随机过程$X(t)=X+Yt+Zt^2$,其中$X, Y, Z$是相互独立的随机变量,且具有均值为0,方差为1,求随机过程$X(t)$的
+    协方差函数.
+\end{example}
+\begin{solution}
+    由题意得$EX = EY = EZ = 0,DX = DY = DZ = 1$
+    $$
+        \begin{aligned}
+            E X (t)&=E \left[ X + Y t + Z t ^ {2} \right]=0 \\
+            B _ {X} \left(t _ {1}, t _ {2}\right)
+            &=E \left[ X \left(t _ {1}\right) X \left(t _ {2}\right) \right] \\
+            &=E \left[ \left(X + Y t _ {1} + Z t _ {1} ^ {2}\right) \left(X + Y t _ {2} + Z t _ {2} ^ {2}\right) \right] \\
+            &=E X ^ {2} + t _ {1} t _ {2} E Y ^ {2} + t _ {1} ^ {2} t _ {2} ^ {2} E Z ^ {2} \\
+            &=1 + t _ {1} t _ {2} + t _ {1} ^ {2} t _ {2} ^ {2}
+        \end{aligned}
+    $$
+\end{solution}
+
+\begin{example}[\kaishu 习题 2.8]
+    设$X(t)$为实随机过程,$x$为任意实数,令
+    \[
+        Y(t)=
+        \left\{
+            \begin{array}{rcl}
+                1, & X(t) \leqslant x, \\
+                0, & X(t) > x,
+            \end{array}\right.
+    \]
+    证明随机过程$Y(t)$的均值函数和相关函数分别为$X(t)$的一维和二维分布函数.
+\end{example}
+\begin{solution}
+    \
+    \begin{enumerate}
+        \item 
+            $$
+                \begin{aligned}
+                    m_{Y}(t)&=EY(t)=1\cdot P\{X(t)\leqslant x\} +0\cdot P\{X(t) > x\} \\
+                    &=P \{X (t) \leqslant x \}=F _ {X} (x)
+                \end{aligned}
+            $$
+            即$Y(t)$的均值函数为$X(t)$的一维分布函数.
+        \item
+            $$
+                \begin{aligned}
+                    R_{Y}(t_{1}, t_{2})
+                    &=E[Y(t_{1})Y(t_{2})] \\
+                    &=1 \cdot 1 \cdot P \left\{X \left(t _ {1}\right) \leqslant x _ {1}, X \left(t _ {2}\right) \leqslant x _ {2} \right\} \\
+                    &+1 \cdot 0 \cdot P \left\{X \left(t _ {1}\right) \leqslant x _ {1}, X \left(t _ {2}\right) > x _ {2} \right\} \\
+                    &+0 \cdot 1 \cdot P \left\{X \left(t _ {1}\right) > x _ {1}, X \left(t _ {2}\right) \leqslant x _ {2} \right\} \\
+                    &+0 \cdot 0 \cdot P \left\{X \left(t _ {1}\right) > x _ {1}, X \left(t _ {2}\right) > x _ {2} \right\} \\
+                    &=P \left\{X \left(t _ {1}\right) \leqslant x _ {1}, X \left(t _ {2}\right) \leqslant x _ {2} \right\}
+                \end{aligned}
+            $$
+            即$Y(t)$的相关函数为$X(t)$的二维分布函数,
+    \end{enumerate}
+\end{solution}
+
+\begin{example}[\kaishu 习题 2.12]
+    设随机过程$X(t)=\sum\limits_{k=1}^N A_k e^{\mathrm{i}(\omega + \Phi_k)}$,其中$\omega$为常数,$A_k$为第$k$个信号
+    的随机振幅,$\Phi_k$为在$(0, 2\pi)$上均匀分布的随机相位,所有随机变量$A_k, \Phi_k (k=1,2,\ldots,N)$以及
+    它们之间都是相互独立的,求$X(t)$的均值和协方差函数.
+\end{example}
+\begin{solution}
+    $$
+        \begin{aligned}
+            E X(t)&=E \left[ \sum_ {k = 1} ^ {N} A _ {k} \mathrm {e} ^ {\mathrm {\mathrm{i}} (\omega t + \Phi_ {k})} \right] \\
+            &=\sum_ {k = 1} ^ {N} E A _ {k} \cdot E \mathrm {e} ^ {\mathrm {\mathrm{i}} (\omega t + \Phi_ {k})}
+        \end{aligned}
+    $$
+    由于$\Phi_k\sim U(0,2\pi)$,故
+    $$
+        E \mathrm {e} ^ {\mathrm {\mathrm{i}} (\omega t + \Phi_ {k})} = \int\nolimits_ {0} ^ {2 \pi} \mathrm {e} ^ {\mathrm {\mathrm{i}} (\omega t + \varphi)} \frac {1}{2 \pi} \mathrm {d} \varphi = 0
+    $$
+    所以$EX(t) = \sum_{k=1}^{N} EA_k \cdot 0 = 0$
+    $$
+        \begin{aligned}
+            B _ {X} \left(t _ {1}, t _ {2}\right)
+            &=E X \left(t _ {1}\right) \overline {{X \left(t _ {2}\right)}} \\
+            &=E \left[ \sum_ {k = 1} ^ {N} A _ {k} \mathrm {e} ^ {\mathrm {\mathrm{i}} \left(\omega t _ {1} + \Phi_ {k}\right)} \cdot \sum_ {j = 1} ^ {N} A _ {j} \mathrm {e} ^ {\mathrm {\mathrm{i}} \left(\omega t _ {2} + \Phi_ {j}\right)} \right]\\
+            &=\sum_ {k = 1} ^ {N} \sum_ {j = 1} ^ {N} E \left[ A _ {k} A _ {j} e ^ {\mathrm{i} [ \omega (t _ {1} - t _ {2}) + (\Phi_ {k} - \Phi_ {j}) ]} \right] \\
+            &=\sum_ {k = 1} ^ {N} \sum_ {j = 1} ^ {N} E \left[ A _ {k} A _ {j} \right] \cdot E e ^ {\mathrm{i} [ \omega (t _ {1} - t _ {2}) + (\Phi_ {k} - \Phi_ {j}) ]}
+        \end{aligned}
+    $$
+    当$k \neq j$时,$\Phi_k$与$\Phi_j$独立,所以
+    $$
+        \begin{aligned}
+            E \mathrm {e} ^ {\mathrm {i} [ \omega (t _ {1} - t _ {2}) + (\Phi_ {k} - \Phi_ {j}) ]}
+            &=\mathrm {e} ^ {\mathrm {i} \omega (t _ {1} - t _ {2})} \cdot E \mathrm {e} ^ {\mathrm {i} \Phi_ {k}} \cdot E \mathrm {e} ^ {- \mathrm {i} \Phi_ {k}}\\
+            &=0
+        \end{aligned}
+    $$
+    当$k = j$时
+    $$
+        E\mathrm{e}^{\mathrm{i}\left[\omega \left(t_{1} - t_{2}\right) + \left(\Phi_{k} - \Phi_{k}\right)\right]} = \mathrm{e}^{\mathrm{i}\omega \left(t_{1} - t_{2}\right)}
+    $$
+    故
+    $$
+        \begin{aligned}
+            B_{X}(t_{1},t_{2})
+            &=\sum_{k = 1}^{N}\mathrm{e}^{\mathrm{i}\omega (t_{1} - t_{2})}EA_{k}^{2}\\ 
+            &=\mathrm{e}^{\mathrm{i}\omega (t_{1} - t_{2})}\sum_{k = 1}^{N}EA_{k}^{2}
+        \end{aligned}
+    $$
+\end{solution}
+
+\begin{example}[\kaishu 习题 2.15]
+    设$Y, Z$是独立同分布随机变量,$P(Y=1)=P(Y=-1)=\frac{1}{2}, X(t)=Y\cos (\theta t)+Z\sin (\theta t),
+    -\infty < t < \infty$,其中$\theta$为常数,证明随机过程$\{X(t), -\infty < t < \infty\}$是广义平稳过程,
+    但不是严平稳过程.
+\end{example}
+\begin{solution}
+    $$
+        \begin{aligned}
+            EY&=EZ = 1 \times \frac{1}{2} + (-1) \times \frac{1}{2} = 0 \\
+            D Y&= D Z = E Z ^ {2} - (E Z) ^ {2} = 1 ^ {2} \times \frac {1}{2} + (- 1) ^ {2} \times \frac {1}{2} = 1, \\
+            E X (t)&= E \left[ Y \cos (\theta t) + Z \sin (\theta t) \right] = \cos (\theta t) E Y + \sin (\theta t) E Z = 0, \\
+            R _ {X} \left(t _ {1}, t _ {2}\right)
+            &=E \left[ \left(Y \cos \left(\theta t _ {1}\right) + Z \sin \left(\theta t _ {1}\right)\right) \left(Y \cos \left(\theta t _ {2}\right) + Y \sin \left(\theta t _ {2}\right)\right) \right] \\
+            &=E Y ^ {2} \cdot \cos \left(\theta t _ {1}\right) \cos \left(\theta t _ {2}\right) + E Z ^ {2} \cdot \sin \left(\theta t _ {1}\right) \sin \left(\theta t _ {2}\right)\\
+            &=\cos \theta \left(t _ {2} - t _ {1}\right), \\
+            E X ^ {2} (t)&=R _ {X} (t, t) = 1 < \infty,
+        \end{aligned}
+    $$
+故$\{X(t), -\infty < t < \infty\}$是广义平稳过程.
+\end{solution}
+
+\begin{example}[\kaishu 习题 2.16]
+    设$\{W(t), -\infty < t < \infty\}$是参数为$\sigma^2$的维纳过程,令$X(t)=e^{-\alpha t}W(e^{2\alpha t}),
+    -\infty < t < \infty, \alpha>0$为常数,证明$\{X(t), -\infty < t < \infty\}$是平稳正态过程,相关函数
+    $R_X(\tau)=\sigma^2 e^{\alpha |\tau|}$.
+\end{example}
+\begin{solution}
+    由题意知$W(t)$是维纳过程,$W(t)\sim N(0, \sigma^2 |t|)$,故
+    $$
+        \begin{array}{l}
+            W \left(e ^ {2 a t}\right) \sim N \left(0, \sigma^ {2} e ^ {2 a t}\right), \quad X (t) \sim N \left(0, \sigma^ {2}\right) \\
+            E X (t) = 0, \quad - \infty < t < \infty
+        \end{array}
+    $$
+    对$\forall t_1\leqslant t_2$,由于$\mathrm{e}^{2\alpha t_1}\leqslant \mathrm{e}^{2\alpha t_2}$,因此
+    $$
+        \begin{aligned}
+            R _ {X} \left(t _ {1}, t _ {2}\right)
+            &=E \left[ X \left(t _ {1}\right) X \left(t _ {2}\right) \right] \\
+            &=e ^ {- a \left(t _ {1} + t _ {2}\right)} E \left[ W \left(e ^ {2 a t _ {1}}\right) W \left(e ^ {2 a t _ {2}}\right) \right] \\
+            &=\mathrm {e} ^ {- a \left(t _ {1} + t _ {2}\right)} E \left[ W \left(\mathrm {e} ^ {2 a t _ {1}}\right) - W (0) \right] \left[ \left(W \left(\mathrm {e} ^ {2 a t _ {2}}\right) - W \left(\mathrm {e} ^ {2 a t _ {1}}\right)\right) + W \left(\mathrm {e} ^ {2 a t _ {1}}\right) \right]
+        \end{aligned}
+    $$
+    由于$W(t)$为独立增量过程,故
+    $$
+        \begin{aligned}
+            E \left[ \left(W \left(e ^ {2 a t _ {1}}\right) - W (0)\right) \left(W \left(e ^ {2 a t _ {2}}\right) - W \left(e ^ {2 a t _ {1}}\right)\right) \right]
+            &=E \left[ W \left(e ^ {2 a t _ {1}}\right) - W (0) \right] \cdot E \left[ W \left(e ^ {2 a t _ {2}}\right) - W \left(e ^ {2 a t _ {1}}\right) \right] \\
+            &=0
+        \end{aligned}
+    $$
+    因此
+    $$
+        \begin{aligned}
+            R _ {X} \left(t _ {1}, t _ {2}\right)&=\mathrm {e} ^ {- \alpha \left(t _ {1} + t _ {2}\right)} E \left[ W \left(\mathrm {e} ^ {2 \alpha t _ {1}}\right) \right] ^ {2}\\ 
+            &= \mathrm {e} ^ {- \alpha \left(t _ {1} + t _ {2}\right)} \left[ D W \left(\mathrm {e} ^ {2 \alpha t _ {1}}\right) + \left(E W \left(\mathrm {e} ^ {2 \alpha t _ {1}}\right)\right) ^ {2} \right]\\
+            &=\mathrm {e} ^ {- \alpha \left(t _ {1} + t _ {2}\right)} \cdot \sigma^ {2} \mathrm {e} ^ {2 \alpha t _ {1}}
+            = \sigma^ {2} \mathrm {e} ^ {- \alpha \left(t _ {2} - t _ {1}\right)}
+        \end{aligned}
+    $$
+    同理,当$t_1 > t_2$时
+    $$R_{X}(t_{1},t_{2})=\sigma^{2}\mathrm{e}^{-a(t_{1} - t_{2})}$$
+    所以$$R_{X}(t_{1},t_{2}) = \sigma^{2}\mathrm{e}^{-\alpha |t_{1} - t_{2}|}$$
+\end{solution}

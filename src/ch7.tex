@@ -1,0 +1,154 @@
+\chapter{$\bigstar$\kaishu 平稳过程的谱分析}
+
+\begin{example}[\kaishu 习题 7.2]
+    设平稳过程$X(t)$的相关函数$R_X(\tau)=e^{-a|\tau|}$,求$X(t)$的谱密度.
+\end{example}
+\begin{solution}
+    $$
+        \begin{aligned}
+            s _ {X} (\omega)
+            &=\int\nolimits_ {- \infty} ^ {\infty} \mathrm {e} ^ {- a | \tau |} \mathrm {e} ^ {- \mathrm {i} \omega \tau} \mathrm {d} \tau \\
+            &=\int\nolimits_ {- \infty} ^ {\infty} \mathrm {e} ^ {- a | \tau |} [ \cos (\omega \tau) - \mathrm {i} \sin (\omega \tau) ] \mathrm {d} \tau \\
+            &=2 \int\nolimits_ {0} ^ {\infty} \mathrm {e} ^ {- a \tau} \cos (\omega \tau) \mathrm {d} \tau
+            =\frac {2 a}{a ^ {2} + \omega^ {2}}
+        \end{aligned}
+    $$
+\end{solution}
+
+\begin{example}[\kaishu 习题 7.3]
+    设有平稳过程$X(t)=a\cos (\omega_0 t + \varphi)$,其中$a, \omega_0$为常数,$\varphi$是在$(-\pi, \pi)$上服从
+    均匀分布的随机变量,求$X(t)$的谱密度.
+\end{example}
+\begin{solution}
+    $$
+    \begin{aligned}
+        R _ {X} (\tau)
+        &=E \left[ X (t + \tau) \overline {{X (t)}} \right] \\
+        &=a ^ {2} \int\nolimits_ {- \pi} ^ {\pi} \cos (\omega_ {0} t + \omega_ {0} \tau + \theta) \cos (\omega_ {0} t + \theta) \frac {1}{2 \pi} d \theta \\
+        &=\frac {a ^ {2}}{2} \cos (\omega_ {0} \tau)\\
+        s _ {X} (\omega) 
+        &=\int\nolimits_ {- \infty} ^ {\infty} R _ {X} (\tau) \mathrm {e} ^ {- \mathrm {i} \omega \tau} \mathrm {d} \tau \\
+        &=\int\nolimits_ {- \infty} ^ {\infty} \frac {a ^ {2}}{2} \cos \left(\omega_ {0} \tau\right) \cdot \mathrm {e} ^ {- \mathrm {i} \omega \tau} \mathrm {d} \tau \\
+        &=\frac {a ^ {2}}{2} \pi [ \delta (\omega + \omega_ {0}) + \delta (\omega - \omega_ {0}) ]
+    \end{aligned}
+$$
+\end{solution}
+
+\begin{example}[\kaishu 习题 7.6]
+    平稳过程$X(t)$通过该系统时,证明$Y(t)$的谱密度为$s_Y(\omega)=2s_X(\omega)\left(1+\cos \left(\omega T\right)\right)$.
+    \begin{figure}[htbp]
+        \centering
+        \begin{tikzpicture}[>=Latex,node distance=2cm,every node/.style={font=\small}, scale=0.9]
+
+        \node (x) at (0,0) {$X(t)$};
+        \node[circle, draw, minimum size=8mm] (sum) at (6,0) {$+$};
+        \node (y) at (9,0) {$Y(t)=X(t)+X(t-T)$};
+        \node[draw, rectangle, minimum width=2cm, minimum height=8mm] (delay) at (3,-2) {延迟 $T$};
+
+        \draw[->] (x) -- (sum);
+        \draw[->] (sum) -- (y);
+
+        \draw[->] (1.5,0) |- (delay.west);
+        \draw[->] (delay.east) -| (sum.south);
+
+        \end{tikzpicture}
+    \end{figure}
+\end{example}
+\begin{solution}
+    $$
+        \begin{aligned}
+            Y (t)&= E [ X (t) + X (t - T) ] = m _ {X} (t) + m _ {X} (t - T) = 2 m _ {X} \\
+            R _ {Y} (t + \tau , t)
+            &=E \left[ \left(X (t + \tau) + X (t + \tau - T)\right) \overline {{(X (t) + X (t - T))}} \right] \\
+            &=2 R _ {X} (\tau) + R _ {X} (\tau + T) + R _ {X} (\tau - T) \\
+            \text{故}\{Y(t)\}\text{为平稳过程} \\
+            s _ {Y} (\omega)
+            &=\int\nolimits_ {- \infty} ^ {\infty} R _ {Y} (\tau) \mathrm {e} ^ {- \mathrm {i} \omega \tau} \mathrm {d} \tau \\
+            &=\int\nolimits_ {- \infty} ^ {\infty} [ 2 R _ {X} (\tau) + R _ {X} (\tau + T) + R _ {X} (\tau - T) ] e ^ {- i \omega \tau} d \tau \\
+            &=2 s _ {X} (\omega) + s _ {X} (\omega) \mathrm {e} ^ {\mathrm {i} \omega T} + s _ {X} (\omega) \mathrm {e} ^ {- \mathrm {i} \omega T} \\
+            &=2 s _ {X} (\omega) [ 1 + \cos (\omega T) ]
+        \end{aligned}
+    $$
+\end{solution}
+
+\begin{example}[\kaishu 习题 7.8]
+    设有平稳过程$X(t)=a\cos (\Theta t + \varphi)$,其中$a$为常数,$\varphi$是在$(0, 2\pi)$上服从
+    均匀分布的随机变量,$\Theta$是分布密度函数满足$f(\omega)=f(-\omega)$的随机变量,且$\varphi\text{与}\Theta$
+    相互独立.求证$X(t)$的谱密度为$s_X(\omega)=\pi a^2 f(\omega)$.
+\end{example}
+\begin{solution}
+    $$
+    \begin{aligned}
+        R _ {X} (\tau)
+        &=E \left[ X (t + \tau) \overline {{X (t)}} \right] \\
+        &=\int\nolimits_ {- \infty} ^ {\infty} \int\nolimits_ {0} ^ {2 \pi} a \cos (\omega t + \omega \tau + \varphi) \cdot a \cos (\omega t + \varphi) f (\omega , \varphi) d \varphi d \omega
+    \end{aligned}
+    $$
+    由于$\Phi \sim U[0,2\pi ]$,$\varPhi$与$\Omega$  独立,若设  $\Omega$  的概率密度为  $f(\omega),\omega \in (-\infty , + \infty)$,则
+    $$
+        \begin{aligned}
+            f (\omega , \varphi) &= \frac {1}{2 \pi} f (\omega), \quad - \infty <   \omega <   + \infty , \quad 0 <   \varphi <   2 \pi \\
+            R _ {X} (\tau)&=\frac {a ^ {2}}{2 \pi} \int\nolimits_ {- \infty} ^ {\infty} f (\omega) d \omega \int\nolimits_ {0} ^ {2 \pi} \cos (\omega t + \omega \tau + \varphi) \cos (\omega t + \varphi) d \varphi \\
+            &=\frac {a ^ {2}}{2} \int\nolimits_ {- \infty} ^ {\infty} f (\omega) \cos (\omega \tau) d \omega \\
+            &=\frac {a ^ {2}}{2} \left[ \int\nolimits_ {- \infty} ^ {\infty} f (\omega) \cos (\omega \tau) d \omega + i \int\nolimits_ {- \infty} ^ {\infty} f (\omega) \sin (\omega \tau) d \omega \right] \\
+            &=\frac {a ^ {2}}{2} \int\nolimits_ {- \infty} ^ {\infty} f (\omega) e ^ {i \omega \tau} d \omega
+            =\frac {1}{2 \pi} \int\nolimits_ {- \infty} ^ {\infty} s _ {X} (\omega) e ^ {i \omega \tau} d \omega
+        \end{aligned}
+    $$
+    由最后一个等式知$s_X(\omega) = \pi a^2 f(\omega)$.
+\end{solution}
+
+\begin{example}[$\bigstar$ \kaishu 习题 7.10]
+    设$X(t)$为平稳过程,令$Y(t)=X(t+a)-X(t-a), a$为常数,试证：
+    \[
+        \begin{aligned}
+            &s_Y(\omega)=4s_X(\omega)\sin^2 (a\omega), \\
+            R_Y(\tau)=&2R_X(\tau)-R_X(\tau+2a)-R_X(\tau-2a).
+        \end{aligned}
+    \] 
+\end{example}
+\begin{solution}
+    $$
+        \begin{aligned}
+            R_{Y}(\tau)
+            &=E[X(t + a + \tau) - X(t - a + \tau)][\overline{X(t + a) - X(t - a)}] \\
+            &=2 R _ {X} (\tau) - R _ {X} (\tau - 2 a) - R _ {X} (\tau + 2 a) \\
+            s_{Y}(\omega)
+            &=\int\nolimits_{-\infty}^{\infty} R_{Y}(\tau) \mathrm{e}^{-\mathrm{i}\omega \tau} \mathrm{d}\tau \\
+            &=2 s _ {X} (\omega) - \int\nolimits_ {- \infty} ^ {\infty} R _ {X} (\tau - 2 a) e ^ {- i \omega (\tau - 2 a)} \cdot e ^ {- i \omega 2 a} d \tau - \int\nolimits_ {- \infty} ^ {\infty} R _ {X} (\tau + 2 a) e ^ {- i \omega (\tau + 2 a)} \cdot e ^ {i \omega 2 a} d \tau \\ 
+            &=2 s _ {X} (\omega) [ 1 - \cos (2 \omega a) ] \\
+            &=4 s _ {X} (\omega) (\sin \omega a) ^ {2}
+        \end{aligned}
+    $$
+\end{solution}
+
+\begin{example}[\kaishu 习题 7.14]
+    设$\{X(t), t\in T\}, \{Y(t), t\in T\}$是均值为零的实平稳过程,他们的相关函数分别为$R_X(\tau), R_Y(\tau)$,
+    互相关函数为$R_{XY}(\tau)$.如果
+    \[
+        R_X(\tau)=R_Y(\tau), \quad R_{XY}(\tau)=-R_{XY}(-\tau),
+    \]
+    试证$Z(t)=X(t)\cos (\omega_0 t)+Y(t)\sin (\omega_0 t)$是平稳过程（$\omega_0$为常数）.
+    若$X(t),Y(t)$的谱密度为$s_X(\omega), s_Y(\omega)$,互谱密度为$s_{XY}(\omega)$,试求$Z(t)$的谱密度.
+\end{example}
+\begin{solution}
+    $$
+        \begin{aligned}
+            EZ(t) &= \cos(\omega_0 t) EX(t) + \sin(\omega_0 t) EY(t) = 0 \\
+            R_{Z}(t + \tau, t) &= E\left[(X\left(t + \tau\right)\cos\left(\omega_{0}t + \omega_{0}\tau\right) + Y\left(t + \tau\right)\sin\left(\omega_{0}t + \omega_{0}\tau\right)\right) \\
+                &\left. \cdot \left(X \left(t\right) \cos \left(\omega_ {0} t\right) + Y \left(t\right) \sin \left(\omega_ {0} t\right)\right) \right] \\
+                &=R_{X}(\tau)\cdot \cos (\omega_{0}\tau) - R_{XY}(\tau)\sin (\omega_{0}\tau), \quad\text{与}t\text{无关} \\
+            E\left[Z\left(t\right)\right]^2 &= R_Z(0) = R_X(0) < \infty
+        \end{aligned}
+    $$
+    由上述式子可知$Z(t)$是平稳过程.
+    $$
+        \begin{aligned}
+            s _ {Z} (\omega)
+            &=\int\nolimits_ {- \infty} ^ {\infty} R _ {Z} (\tau) \mathrm {e} ^ {- \mathrm {i} \omega \tau} \mathrm {d} \tau \\
+            &=\int\nolimits_ {- \infty} ^ {\infty} R _ {X} (\tau) \cos \left(\omega_ {0} \tau\right) e ^ {- i \omega \tau} d \tau + \int\nolimits_ {- \infty} ^ {\infty} R _ {X Y} (\tau) \sin \left(\omega_ {0} \tau\right) e ^ {- i \omega \tau} d \tau \\
+            &=\int\nolimits_ {- \infty} ^ {\infty} R _ {X} (\tau) \frac {\mathrm {e} ^ {- \mathrm {i} \omega_ {0} \tau} + \mathrm {e} ^ {\mathrm {i} \omega_ {0} \tau}}{2} \mathrm {e} ^ {- \mathrm {i} \omega \tau} \mathrm {d} \tau + \int\nolimits_ {- \infty} ^ {\infty} R _ {X Y} (\tau) \frac {\mathrm {e} ^ {\mathrm {i} \omega_ {0} \tau} - \mathrm {e} ^ {- \mathrm {i} \omega_ {0} \tau}}{2 \mathrm {i}} \mathrm {e} ^ {- \mathrm {i} \omega \tau} \mathrm {d} \tau \\
+            &=\frac {1}{2} \left[ s _ {X} \left(\omega + \omega_ {0}\right) + s _ {X} \left(\omega - \omega_ {0}\right) \right] + \frac {\mathrm {i}}{2} \left[ s _ {X Y} \left(\omega - \omega_ {0}\right) - s _ {X Y} \left(\omega + \omega_ {0}\right) \right]
+        \end{aligned}
+    $$
+\end{solution}
